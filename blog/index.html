@@ -1,0 +1,1130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PURPLE. | Your Space, Your Stories</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #FAF8FD;
+    --white: #FFFFFF;
+    --light: #EEE6F8;
+    --lavender: #D8C5EF;
+    --purple: #9672C1;
+    --dark: #563B78;
+    --text: #33283E;
+    --muted: #8B8195;
+    --border: #EAE3F1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+header {
+    height: 75px;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    font-weight: 700;
+    color: var(--dark);
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: var(--purple);
+}
+
+.primary-btn {
+    background: var(--purple);
+    color: white;
+    padding: 11px 21px;
+    border-radius: 9px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.primary-btn:hover {
+    background: var(--dark);
+    transform: translateY(-2px);
+}
+
+.hero {
+    padding: 85px 7%;
+    background: linear-gradient(120deg, #F1EAF9, #E4D5F4);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 35px;
+}
+
+.hero-content {
+    max-width: 580px;
+}
+
+.eyebrow {
+    color: var(--dark);
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 65px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+    color: #49325F;
+}
+
+.hero h1 span {
+    color: var(--purple);
+}
+
+.hero p {
+    color: #756785;
+    line-height: 1.8;
+    font-size: 16px;
+    margin-bottom: 28px;
+}
+
+.hero-art {
+    width: 310px;
+    height: 310px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #C7A9E6, #9A76C5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    flex-shrink: 0;
+    box-shadow: 0 20px 55px #9272B533;
+}
+
+.container {
+    padding: 65px 7%;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    gap: 15px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--dark);
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.toolbar {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.search-box {
+    flex: 1;
+    min-width: 200px;
+    padding: 13px 17px;
+    border: 1px solid var(--border);
+    background: white;
+    border-radius: 9px;
+    outline: none;
+}
+
+.search-box:focus,
+select:focus,
+input:focus,
+textarea:focus {
+    border-color: var(--purple);
+}
+
+select {
+    padding: 12px 15px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    color: var(--text);
+}
+
+.categories {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.category {
+    padding: 9px 18px;
+    border-radius: 25px;
+    background: white;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.category.active,
+.category:hover {
+    background: var(--purple);
+    color: white;
+    border-color: var(--purple);
+}
+
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.blog-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: 0.25s;
+}
+
+.blog-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px #60417A12;
+}
+
+.card-image {
+    height: 175px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 65px;
+}
+
+.card-content {
+    padding: 22px;
+}
+
+.card-category {
+    color: var(--purple);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.card-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    margin: 12px 0;
+    line-height: 1.4;
+}
+
+.card-content p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    padding-top: 15px;
+}
+
+.author {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.read-btn {
+    background: none;
+    color: var(--purple);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.empty {
+    text-align: center;
+    padding: 50px 10px;
+    color: var(--muted);
+    grid-column: 1/-1;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 15px;
+    background: #EEE6F8;
+    color: var(--dark);
+    font-size: 13px;
+}
+
+footer strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+/* Modal */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #251A35A8;
+    z-index: 30;
+    padding: 20px;
+    overflow-y: auto;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-box {
+    background: white;
+    width: 100%;
+    max-width: 620px;
+    padding: 30px;
+    border-radius: 15px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.modal-header h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark);
+}
+
+.close-btn {
+    background: var(--light);
+    color: var(--dark);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 20px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+}
+
+.form-group textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.full-btn {
+    width: 100%;
+    padding: 13px;
+    background: var(--purple);
+    color: white;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.full-btn:hover {
+    background: var(--dark);
+}
+
+/* Read post */
+
+.read-modal .post-category {
+    color: var(--purple);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.read-modal h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    margin: 15px 0;
+    color: var(--dark);
+}
+
+.post-meta {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.post-body {
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: #51465C;
+    margin: 25px 0;
+}
+
+.post-actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.action-btn {
+    padding: 9px 15px;
+    border-radius: 8px;
+    background: var(--light);
+    color: var(--dark);
+}
+
+.comments {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    margin-top: 25px;
+}
+
+.comments h3 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 15px;
+    color: var(--dark);
+}
+
+.comment {
+    padding: 13px;
+    background: var(--bg);
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.comment strong {
+    font-size: 13px;
+}
+
+.comment p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 6px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.comment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.comment-form input,
+.comment-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+}
+
+.comment-form textarea {
+    min-height: 75px;
+    resize: vertical;
+}
+
+.delete-btn {
+    background: #FCE8EC;
+    color: #B84C66;
+    padding: 8px 13px;
+    border-radius: 8px;
+}
+
+@media(max-width:900px) {
+    .blog-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width:650px) {
+    header {
+        padding: 0 5%;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        display: none;
+    }
+
+    .hero {
+        padding: 60px 7%;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-art {
+        width: 190px;
+        height: 190px;
+        font-size: 55px;
+    }
+
+    .container {
+        padding: 45px 5%;
+    }
+
+    .blog-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .modal-box {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">PURPLE<span>.</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#blogs">Explore</a>
+        <button class="primary-btn" onclick="openCreateModal()">
+            + Write a Blog
+        </button>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="eyebrow">WELCOME TO PURPLE</div>
+
+        <h1>Your thoughts.<br>
+        Your stories.<br>
+        <span>Your space.</span></h1>
+
+        <p>
+            A little corner of the internet where ideas bloom,
+            stories connect people, and every voice matters.
+            Write something meaningful and share it with the world.
+        </p>
+
+        <button class="primary-btn" onclick="openCreateModal()">
+            Start Writing →
+        </button>
+    </div>
+
+    <div class="hero-art">P.</div>
+</section>
+
+<main class="container" id="blogs">
+
+    <div class="section-heading">
+        <div>
+            <h2>Explore Stories</h2>
+            <p>Discover ideas, experiences and inspiration.</p>
+        </div>
+    </div>
+
+    <div class="toolbar">
+        <input
+            type="text"
+            id="searchInput"
+            class="search-box"
+            placeholder="Search for stories..."
+            oninput="renderPosts()"
+        >
+
+        <select id="sortSelect" onchange="renderPosts()">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+        </select>
+    </div>
+
+    <div class="categories" id="categories">
+        <button class="category active" onclick="setCategory('All',this)">All</button>
+        <button class="category" onclick="setCategory('Lifestyle',this)">Lifestyle</button>
+        <button class="category" onclick="setCategory('Technology',this)">Technology</button>
+        <button class="category" onclick="setCategory('Travel',this)">Travel</button>
+        <button class="category" onclick="setCategory('Personal',this)">Personal</button>
+        <button class="category" onclick="setCategory('Creativity',this)">Creativity</button>
+    </div>
+
+    <div class="blog-grid" id="blogGrid"></div>
+
+</main>
+
+<footer>
+    <strong>PURPLE.</strong>
+    Your thoughts. Your stories. Your space.
+    <p style="margin-top:12px;">© 2026 PURPLE. All rights reserved.</p>
+</footer>
+
+<!-- CREATE POST MODAL -->
+
+<div class="modal" id="createModal">
+    <div class="modal-box">
+
+        <div class="modal-header">
+            <h2>Write Your Story</h2>
+            <button class="close-btn" onclick="closeModal('createModal')">×</button>
+        </div>
+
+        <form id="postForm">
+
+            <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" id="author" placeholder="Enter your name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Blog Title</label>
+                <input type="text" id="title" placeholder="Give your story a title" required>
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+                <select id="category" required>
+                    <option value="Lifestyle">Lifestyle</option>
+                    <option value="Technology">Technology</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Creativity">Creativity</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Choose an Emoji</label>
+                <select id="emoji">
+                    <option value="🌸">🌸 Flowers</option>
+                    <option value="💻">💻 Technology</option>
+                    <option value="✈️">✈️ Travel</option>
+                    <option value="📖">📖 Books</option>
+                    <option value="🎨">🎨 Creativity</option>
+                    <option value="☁️">☁️ Thoughts</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Your Story</label>
+                <textarea id="content" placeholder="Start writing your thoughts..." required></textarea>
+            </div>
+
+            <button type="submit" class="full-btn">Publish Story</button>
+
+        </form>
+    </div>
+</div>
+
+<!-- READ POST MODAL -->
+
+<div class="modal" id="readModal">
+    <div class="modal-box read-modal">
+
+        <div class="modal-header">
+            <h2>PURPLE.</h2>
+            <button class="close-btn" onclick="closeModal('readModal')">×</button>
+        </div>
+
+        <div id="readContent"></div>
+
+    </div>
+</div>
+
+<script>
+
+// Sample blog posts
+
+const defaultPosts = [
+    {
+        id: 1,
+        title: "The Beauty of Slow Living",
+        author: "Ananya",
+        category: "Lifestyle",
+        emoji: "🌸",
+        content: "In a world that constantly asks us to move faster, slow living reminds us to pause and appreciate the little things.\n\nEnjoying your morning coffee, reading a book, or watching the sunset can bring happiness into everyday life.\n\nSometimes, the most beautiful moments are the simplest ones.",
+        date: "2026-12-20",
+        likes: 5,
+        comments: []
+    },
+    {
+        id: 2,
+        title: "Technology Is Changing Our World",
+        author: "Arjun",
+        category: "Technology",
+        emoji: "💻",
+        content: "Technology has become an important part of our everyday lives.\n\nFrom artificial intelligence to web development, new innovations are creating opportunities to learn, build and connect.\n\nThe future belongs to curious minds who are willing to explore.",
+        date: "2026-12-19",
+        likes: 8,
+        comments: []
+    },
+    {
+        id: 3,
+        title: "A Journey Worth Remembering",
+        author: "Meera",
+        category: "Travel",
+        emoji: "✈️",
+        content: "Travel is more than visiting new places. It is about experiencing different cultures, meeting people and creating memories.\n\nEvery journey teaches us something new.\n\nSometimes, the best part of travelling is the unexpected moments along the way.",
+        date: "2026-12-18",
+        likes: 12,
+        comments: []
+    },
+    {
+        id: 4,
+        title: "Finding Inspiration in Everyday Life",
+        author: "Priya",
+        category: "Creativity",
+        emoji: "🎨",
+        content: "Creativity does not always require a big idea.\n\nIt can begin with a simple observation, a conversation, a photograph or even a quiet moment.\n\nKeep exploring, keep creating and never stop expressing yourself.",
+        date: "2026-12-17",
+        likes: 6,
+        comments: []
+    },
+    {
+        id: 5,
+        title: "A Few Thoughts About Growing",
+        author: "Kavya",
+        category: "Personal",
+        emoji: "☁️",
+        content: "Growing is not about having everything figured out.\n\nIt is about learning from experiences, being open to change and discovering new things about yourself.\n\nEvery small step matters.",
+        date: "2026-12-16",
+        likes: 9,
+        comments: []
+    },
+    {
+        id: 6,
+        title: "Why Reading Still Matters",
+        author: "Rahul",
+        category: "Lifestyle",
+        emoji: "📖",
+        content: "Books allow us to explore different perspectives and learn from experiences beyond our own.\n\nEven a few pages every day can introduce us to new ideas and inspire creativity.\n\nA good book can stay with us long after we finish reading it.",
+        date: "2026-12-15",
+        likes: 4,
+        comments: []
+    }
+];
+
+// Load saved posts
+
+let posts;
+
+try {
+    const saved = localStorage.getItem("purplePosts");
+    posts = saved ? JSON.parse(saved) : defaultPosts;
+    if (!Array.isArray(posts)) posts = defaultPosts;
+} catch {
+    posts = defaultPosts;
+}
+
+let selectedCategory = "All";
+let currentPostId = null;
+
+const backgrounds = [
+    "#EEE5F8",
+    "#E5DDF3",
+    "#F5E6F1",
+    "#E7E8F8",
+    "#F0E5FA",
+    "#E4EAF4"
+];
+
+// Save posts
+
+function savePosts() {
+    localStorage.setItem("purplePosts", JSON.stringify(posts));
+}
+
+// Display posts
+
+function renderPosts() {
+
+    const grid = document.getElementById("blogGrid");
+    const search = document.getElementById("searchInput").value.toLowerCase();
+    const sort = document.getElementById("sortSelect").value;
+
+    let filtered = posts.filter(post => {
+
+        const matchesCategory =
+            selectedCategory === "All" ||
+            post.category === selectedCategory;
+
+        const matchesSearch =
+            post.title.toLowerCase().includes(search) ||
+            post.content.toLowerCase().includes(search) ||
+            post.author.toLowerCase().includes(search);
+
+        return matchesCategory && matchesSearch;
+
+    });
+
+    filtered.sort((a, b) => {
+        return sort === "newest"
+            ? new Date(b.date) - new Date(a.date)
+            : new Date(a.date) - new Date(b.date);
+    });
+
+    grid.innerHTML = "";
+
+    if (filtered.length === 0) {
+        grid.innerHTML = `
+            <div class="empty">
+                <h3>No stories found 🌷</h3>
+                <p>Try another search or category.</p>
+            </div>
+        `;
+        return;
+    }
+
+    filtered.forEach((post, index) => {
+
+        const card = document.createElement("article");
+        card.className = "blog-card";
+
+        const image = document.createElement("div");
+        image.className = "card-image";
+        image.style.background = backgrounds[index % backgrounds.length];
+        image.textContent = post.emoji;
+
+        const content = document.createElement("div");
+        content.className = "card-content";
+
+        const category = document.createElement("div");
+        category.className = "card-category";
+        category.textContent = post.category;
+
+        const title = document.createElement("h3");
+        title.textContent = post.title;
+
+        const description = document.createElement("p");
+        description.textContent =
+            post.content.slice(0, 115) +
+            (post.content.length > 115 ? "..." : "");
+
+        const footer = document.createElement("div");
+        footer.className = "card-footer";
+
+        const author = document.createElement("span");
+        author.className = "author";
+        author.textContent = "By " + post.author;
+
+        const read = document.createElement("button");
+        read.className = "read-btn";
+        read.textContent = "Read More →";
+        read.onclick = () => openPost(post.id);
+
+        footer.append(author, read);
+        content.append(category, title, description, footer);
+        card.append(image, content);
+        grid.appendChild(card);
+
+    });
+}
+
+// Category filter
+
+function setCategory(category, button) {
+
+    selectedCategory = category;
+
+    document.querySelectorAll(".category").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    renderPosts();
+}
+
+// Modal functions
+
+function openCreateModal() {
+    document.getElementById("createModal").classList.add("show");
+}
+
+function closeModal(id) {
+    document.getElementById(id).classList.remove("show");
+}
+
+// Create a new post
+
+document.getElementById("postForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const newPost = {
+        id: Date.now(),
+        author: document.getElementById("author").value.trim(),
+        title: document.getElementById("title").value.trim(),
+        category: document.getElementById("category").value,
+        emoji: document.getElementById("emoji").value,
+        content: document.getElementById("content").value.trim(),
+        date: new Date().toISOString(),
+        likes: 0,
+        comments: []
+    };
+
+    if (!newPost.author || !newPost.title || !newPost.content) {
+        alert("Please fill in all fields.");
+        return;
+    }
+
+    posts.unshift(newPost);
+
+    savePosts();
+    renderPosts();
+
+    this.reset();
+    closeModal("createModal");
+
+    alert("Your story has been published successfully! 💜");
+
+});
+
+// Read a post
+
+function openPost(id) {
+
+    const post = posts.find(p => p.id === id);
+
+    if (!post) return;
+
+    currentPostId = id;
+
+    document.getElementById("readContent").innerHTML = "";
+
+    const root = document.createElement("div");
+
+    const category = document.createElement("div");
+    category.className = "post-category";
+    category.textContent = post.category;
+
+    const title = document.createElement("h2");
+    title.textContent = post.title;
+
+    const meta = document.createElement("div");
+    meta.className = "post-meta";
+    meta.textContent = "By " + post.author + " • " +
+        new Date(post.date).toLocaleDateString();
+
+    const body = document.createElement("div");
+    body.className = "post-body";
+    body.textContent = post.content;
+
+    const actions = document.createElement("div");
+    actions.className = "post-actions";
+
+    const likeButton = document.createElement("button");
+    likeButton.className = "action-btn";
+    likeButton.textContent = "♡ " + post.likes + " Likes";
+
+    likeButton.onclick = () => {
+        post.likes++;
+        savePosts();
+        openPost(id);
+        renderPosts();
+    };
+
+    actions.appendChild(likeButton);
+
+    if (post.author === "You") {
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "delete-btn";
+        deleteButton.textContent = "Delete Post";
+
+        deleteButton.onclick = () => {
+            if (confirm("Are you sure you want to delete this post?")) {
+                posts = posts.filter(p => p.id !== id);
+                savePosts();
+                renderPosts();
+                closeModal("readModal");
+            }
+        };
+
+        actions.appendChild(deleteButton);
+    }
+
+    const commentsSection = document.createElement("div");
+    commentsSection.className = "comments";
+
+    const heading = document.createElement("h3");
+    heading.textContent = "Comments (" + post.comments.length + ")";
+
+    commentsSection.appendChild(heading);
+
+    if (post.comments.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "author";
+        empty.textContent = "Be the first to comment!";
+        commentsSection.appendChild(empty);
+    }
+
+    post.comments.forEach(comment => {
+
+        const box = document.createElement("div");
+        box.className = "comment";
+
+        const name = document.createElement("strong");
+        name.textContent = comment.name;
+
+        const message = document.createElement("p");
+        message.textContent = comment.message;
+
+        box.append(name, message);
+        commentsSection.appendChild(box);
+
+    });
+
+    const form = document.createElement("form");
+    form.className = "comment-form";
+
+    const nameInput = document.createElement("input");
+    nameInput.placeholder = "Your name";
+    nameInput.required = true;
+    nameInput.maxLength = 40;
+
+    const commentInput = document.createElement("textarea");
+    commentInput.placeholder = "Write a comment...";
+    commentInput.required = true;
+    commentInput.maxLength = 500;
+
+    const submit = document.createElement("button");
+    submit.className = "full-btn";
+    submit.textContent = "Post Comment";
+
+    form.append(nameInput, commentInput, submit);
+
+    form.addEventListener("submit", function(e) {
+
+        e.preventDefault();
+
+        post.comments.push({
+            name: nameInput.value.trim(),
+            message: commentInput.value.trim()
+        });
+
+        savePosts();
+        openPost(id);
+        renderPosts();
+
+    });
+
+    commentsSection.appendChild(form);
+
+    root.append(category, title, meta, body, actions, commentsSection);
+
+    document.getElementById("readContent").appendChild(root);
+
+    document.getElementById("readModal").classList.add("show");
+}
+
+// Close modal when clicking outside
+
+document.querySelectorAll(".modal").forEach(modal => {
+
+    modal.addEventListener("click", function(e) {
+        if (e.target === modal) {
+            modal.classList.remove("show");
+        }
+    });
+
+});
+
+// Initial display
+
+renderPosts();
+
+</script>
+
+</body>
+</html>
